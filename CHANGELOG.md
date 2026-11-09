@@ -26,7 +26,7 @@ run from the default state, because the gate checks range before identity.
 Attacks `01`, `02` and `04` now print what the board said.
 
 **PWNSAT-C3 was packaged from the wrong source copy.** `ids_link.py` and five
-changes to `app.py` were missing, which is the transport that connects the
+changes to `app.py` were missing. That is the transport that connects the
 console to the sensor. Without it C3 fell back to `radio` and the three
 components could not run at once.
 

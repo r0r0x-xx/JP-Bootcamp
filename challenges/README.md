@@ -213,8 +213,8 @@ traffic already centred. Decode that and compare.
 cd challenges && python3 generate.py .
 ```
 
-It needs GNU Radio with `gr-lora_sdr`, and `real_frames.pkl`, which is the
-captured bench traffic. The script documents its own choices: the frequency
+It needs GNU Radio with `gr-lora_sdr`, and `real_frames.pkl`, the captured
+bench traffic. The script documents its own choices: the frequency
 offset, the signal-to-noise ratio, the burst spacing and the second emitter.
 
 ---
