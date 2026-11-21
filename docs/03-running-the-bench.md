@@ -77,6 +77,24 @@ comes back, so you can restart the sensor without touching C3.
 
 ---
 
+## Without a board
+
+`sim/` is the firmware's behaviour in Python. It serves the same frames on a
+pseudo-terminal and on a socket, so everything above works against it.
+
+```sh
+cd sim && ./run.sh --no-listen          # terminal 1, the board
+cd ids && ./run.sh run --port /tmp/flatsat/tty    # terminal 2, the sensor
+export FLATSAT_HOST=1                   # terminal 3, your attacks
+```
+
+Without the sensor, drop `--no-listen` and the simulator serves 5010 itself,
+which is what `FLATSAT_HOST=1` already points at.
+
+What it does not do is enumerate on USB, flash, or exist as a PCB, so the
+first half of labs 1.1 and 1.2 needs a real board. `sim/SOURCES.md` lists the
+rest.
+
 ## As a service
 
 For a machine that should come up ready, a classroom image, or a box in the

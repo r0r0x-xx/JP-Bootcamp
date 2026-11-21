@@ -26,6 +26,7 @@ is a control you can verify from the boot banner, not a promise.
 | [`ids/`](ids/) | **Space IDS**, the sensor that sits between board and console | Python 3 + `pyserial` |
 | [`c3/`](c3/) | **PWNSAT-C3**, the ground console, a web dashboard | Python 3 + its `requirements.txt` |
 | [`attacks/`](attacks/) | The ten attacks, all over USB | Python 3 + `pyserial`, `pycryptodomex` |
+| [`sim/`](sim/) | **A FlatSat with no board.** The firmware's behaviour in Python, on a pty and a socket. The attacks, the sensor and the console talk to it unchanged | Python 3 + `pyserial`, `pycryptodomex` |
 | [`challenges/`](challenges/) | The RF captures labs 1.5 and 1.6 work on, `rx.py` to demodulate them, and the LoRa blocks built for each Ubuntu | `inspectrum` and GNU Radio, both from `apt` |
 
 ---
@@ -45,6 +46,8 @@ Read these in order. They assume you have never seen any of this before.
 
 **In a hurry?** [`docs/01-ubuntu-setup.md`](docs/01-ubuntu-setup.md) has a
 single install script. It takes about three minutes on a clean machine.
+
+**No board?** [`sim/`](sim/) runs the whole bench without one.
 
 ---
 

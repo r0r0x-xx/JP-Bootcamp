@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+**`sim/`, a FlatSat with no board.** The firmware's observable behaviour in
+Python, served on a pseudo-terminal and on a socket, so the attacks, the
+Space IDS and PWNSAT-C3 connect to it unchanged. `sim/SOURCES.md` maps every
+behaviour to the firmware line it came from, and lists what it does not
+reproduce: USB enumeration, flashing, the PCB, the text console, and the
+timing.
+
+Verified on Ubuntu 24.04 with `python3-serial` and `python3-pycryptodome`:
+69 protocol checks, attacks 00 to 08 running to completion, a 165-octet
+flash dump with the link key in it, pyserial opening the pty at 921600, and
+the sensor raising alerts with the attack running through it.
+`sim/verify-linux.sh` runs all of that.
+
+### Found while writing it
+
+- **Attack 09 cannot complete its chain**, on the simulator or on a board.
+  It sends step 3 encrypted while step 2 has just turned USB debug on, so
+  the board reads that frame as cleartext and the gate never sees the zero
+  octet it needs. One argument fixes it; `sim/SOURCES.md` has the detail.
+  Not applied.
+- **Attack 07 reads its flags out of ciphertext.** `secure_link_bit()` is
+  handed the raw payload rather than the decrypted one, so the flag it
+  prints as the honest test is a coin toss while the link is up. The lab
+  still reaches the right conclusion by another route.
+
 ## v1.0 — 9 November 2026
 
 The bench for the two-day workshop, verified on both architectures the room
