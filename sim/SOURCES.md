@@ -79,8 +79,8 @@ scripts are not this simulator's to change.
 `secure_link_bit()` is handed `sample.payload`, the raw payload rather than
 the decrypted one, so while the link is up `payload[2]` is a random octet.
 The lab still reaches the right conclusion through the opaque-to-readable
-comparison, but the line it prints as the honest test is the one that is
-not. `fsat.plaintext(sample)` is what it wants.
+comparison, while the line it presents as the definitive check is the one
+that is not. `fsat.plaintext(sample)` is what it wants.
 
 ### 3. An identifier sweep moves the spacecraft
 

@@ -109,7 +109,7 @@ class FlatSatSim:
         elif self.link and self.link.symlink:
             out.append(f"    export FLATSAT_PORT={self.link.symlink}")
         if port and self.link and self.link.symlink:
-            out += ["  Or put the sensor in the middle, which is the bench:",
+            out += ["  Or put the sensor in the middle, the way the bench runs:",
                     "    (restart with --no-listen so the sensor can have 5010)",
                     f"    ids/run.sh run --port {self.link.symlink}",
                     "    export FLATSAT_HOST=1"]

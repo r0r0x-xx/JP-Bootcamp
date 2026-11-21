@@ -27,7 +27,7 @@ is a control you can verify from the boot banner, not a promise.
 | [`c3/`](c3/) | **PWNSAT-C3**, the ground console, a web dashboard | Python 3 + its `requirements.txt` |
 | [`attacks/`](attacks/) | The ten attacks, all over USB | Python 3 + `pyserial`, `pycryptodomex` |
 | [`sim/`](sim/) | **A FlatSat with no board.** The firmware's behaviour in Python, on a pty and a socket. The attacks, the sensor and the console talk to it unchanged | Python 3 + `pyserial`, `pycryptodomex` |
-| [`challenges/`](challenges/) | The RF captures labs 1.5 and 1.6 work on, `rx.py` to demodulate them, and the LoRa blocks built for each Ubuntu | `inspectrum` and GNU Radio, both from `apt` |
+| [`challenges/`](challenges/) | The RF captures labs 1.5 and 1.6 work on, `rx.py` to demodulate them, `decode.py` to read the frames, and the LoRa blocks built for each Ubuntu | `inspectrum` and GNU Radio, both from `apt` |
 
 ---
 

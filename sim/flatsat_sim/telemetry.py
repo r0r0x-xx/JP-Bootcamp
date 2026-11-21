@@ -93,7 +93,7 @@ class Telemetry:
         The bypass is worker.cpp:707: with USB debug on the downlink is
         cleartext whatever the secure link says, so a before and after
         hexdump shows nothing while the exploit works. The STATUS flag is
-        the honest test.
+        what to read, not the readability.
         """
         payload = data
         if self.board.secure_link_enabled and not (

@@ -28,7 +28,7 @@ export FLATSAT_HOST=1
 python3 ../attacks/00_recon_apid_enum/00_recon_apid_enum_usb.py
 ```
 
-With the sensor in the middle, which is the bench as the course runs it:
+With the sensor in the middle, the way the course runs the bench:
 
 ```sh
 ./run.sh --no-listen                               # terminal 1

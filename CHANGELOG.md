@@ -17,6 +17,11 @@ flash dump with the link key in it, pyserial opening the pty at 921600, and
 the sensor raising alerts with the attack running through it.
 `sim/verify-linux.sh` runs all of that.
 
+**`challenges/decode.py`.** Takes `03_frames_ccsds.bin` apart as CCSDS. With
+no key it does what lab 1.7 asks: headers, counts and the cleartext event
+channel. With `--key` it opens the rest, which is where lab 1.9 leaves a
+student. Verified against the file: 28 packets, 661 of 661 octets.
+
 ### Found while writing it
 
 - **Attack 09 cannot complete its chain**, on the simulator or on a board.
@@ -26,8 +31,17 @@ the sensor raising alerts with the attack running through it.
   Not applied.
 - **Attack 07 reads its flags out of ciphertext.** `secure_link_bit()` is
   handed the raw payload rather than the decrypted one, so the flag it
-  prints as the honest test is a coin toss while the link is up. The lab
-  still reaches the right conclusion by another route.
+  presents as the definitive check is a coin toss while the link is up. The
+  lab still reaches the right conclusion by another route.
+- **An identifier sweep moves the spacecraft.** Attack 00 probes
+  `DEBUG_CONFIG`, which turns USB debug on; from there every encrypted
+  command is read as cleartext, and `GPS_OVERRIDE` accepts 16 ciphertext
+  octets as a position. `reset_bench.py` already exists for it, and this is
+  the four-step cause behind a symptom that shows up in a later lab.
+- **`SEND_TM` cannot be read as a measurement.** Eight readings packed as
+  signed 16-bit times one hundred; the accelerometer, pressure and altitude
+  fields overflow. `challenges/decode.py` prints raw beside scaled rather
+  than dressing the wrapped value up as a reading.
 
 ## v1.0 — 9 November 2026
 

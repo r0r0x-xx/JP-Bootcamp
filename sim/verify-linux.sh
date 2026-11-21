@@ -3,7 +3,7 @@
 #
 # macOS cannot test the pty path: pyserial asks Darwin for 921600 with an
 # ioctl a pty does not implement. On Linux B921600 is an ordinary termios
-# constant, which is the thing this proves rather than assumes.
+# constant. This script proves that rather than assuming it.
 #
 #   ./verify-linux.sh
 #   docker run --rm -v "$PWD/..":/bench:ro ubuntu:24.04 bash /bench/sim/verify-linux.sh

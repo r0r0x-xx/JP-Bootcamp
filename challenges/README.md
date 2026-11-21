@@ -249,3 +249,27 @@ Enough to detect, not enough to decrypt.
 
 The rest opens in **lab 1.9**, where the key comes off the firmware image
 rather than off the wire.
+
+### `decode.py`, if you want to check your answer
+
+`decode.py` walks the file as CCSDS and prints what it finds. With no key it
+does exactly what lab 1.7 asks of you: headers, counts, and the event channel
+in the clear.
+
+```sh
+python3 challenges/decode.py                      # lab 1.7
+python3 challenges/decode.py --quiet              # the table only
+python3 challenges/decode.py --apid 0x020         # one identifier
+python3 challenges/decode.py --hexdump            # the octets too
+python3 challenges/decode.py --key <16 chars>     # after lab 1.9
+```
+
+It reports 28 packets and 661 of 661 octets accounted for. If your own
+decoder disagrees on either number, the disagreement is the interesting part.
+
+**One thing it will not pretend about.** The `SEND_TM` payload packs each
+reading as a signed 16-bit value times one hundred. The accelerometer reports
+milligravities, pressure is in hectopascals and altitude in metres, so three
+of those eight fields run past 32767 and wrap. `decode.py` prints the raw
+value beside the scaled one and marks which fields overflowed, rather than
+showing you a reading that cannot be true.

@@ -245,6 +245,58 @@ spacecraft.
 
 ---
 
+## 🔴 Two defects in the kit itself, found 21 November 2026
+
+Both turned up running the attacks against [`sim/`](../sim/), and both affect
+a real board the same way. Neither is fixed, because the scripts are the
+course material and changing them is not a side effect of building a
+simulator.
+
+**`09` cannot complete its chain.** It sends step 3 encrypted, while step 2
+has just turned USB debug on. With that flag set the board takes every frame
+as cleartext (`worker.cpp:736`), so the gate reads `data[0]` out of
+ciphertext. It needs that octet to be zero to recognise a disable request,
+which happens about one time in 256. Step 4 then reports `no clean
+before/after` and the lab appears to fail.
+
+Verified both ways against the simulator:
+
+```
+3a. GS_MODE off, ENCRYPTED      : refused      4a. SET_THRUSTER : refused
+3b. GS_MODE off, CLEARTEXT      : accepted     4b. SET_THRUSTER : ACCEPTED
+```
+
+The fix is one argument:
+
+```python
+fsat.send(TC_GS_MODE, b"\x00", seq=4, encrypt=False, listen=1.5)
+```
+
+**`07` reads its flags out of ciphertext.** `secure_link_bit()` is handed
+`sample.payload`, the raw payload rather than the decrypted one, so while the
+link is up `payload[2]` is a random octet and the flag it presents as the
+definitive check is a coin toss. The lab still reaches the right conclusion
+through the opaque-to-readable comparison underneath it.
+`fsat.plaintext(sample)` is what it wants.
+
+---
+
+## Running them without a board
+
+[`sim/`](../sim/) is the firmware's behaviour in Python. Attacks `00` to `08`
+run against it unchanged:
+
+```sh
+cd sim && ./run.sh --no-serial     # or without --no-serial for the pty too
+export FLATSAT_HOST=1
+python3 attacks/00_recon_apid_enum/00_recon_apid_enum_usb.py
+```
+
+`reset_bench.py` works against it as well. What it cannot give you is USB
+enumeration, flashing or a PCB, so labs 1.1 and 1.2 still need a board.
+
+---
+
 ## If nothing fires
 
 In order of how often it is the cause:
