@@ -22,6 +22,14 @@ no key it does what lab 1.7 asks: headers, counts and the cleartext event
 channel. With `--key` it opens the rest, which is where lab 1.9 leaves a
 student. Verified against the file: 28 packets, 661 of 661 octets.
 
+**`challenges/recover_key.py`.** Lab 1.9 from a terminal: takes the AES-128
+key off the firmware image. Accepts the `.uf2` the repo ships as well as a
+raw `.bin`, unwrapping the blocks itself, so the lab no longer depends on a
+build tree that `.gitignore` excludes. `--entropy` runs the method that
+fails and reports where the key really ranked. `--capture` settles it by
+decrypting. Verified against the frozen course binary: thirteen candidates,
+one key at two addresses, 25 of 25 payloads unwrapped.
+
 ### Found while writing it
 
 - **Attack 09 cannot complete its chain**, on the simulator or on a board.
@@ -38,6 +46,20 @@ student. Verified against the file: 28 packets, 661 of 661 octets.
   command is read as cleartext, and `GPS_OVERRIDE` accepts 16 ciphertext
   octets as a position. `reset_bench.py` already exists for it, and this is
   the four-step cause behind a symptom that shows up in a later lab.
+- **The lab 1.9 notebook was measured against an image nobody has.** Its
+  offsets came from `.pio/build/.../firmware.bin`, which `.gitignore`
+  excludes, so a student following it saw none of the addresses it printed.
+  Against the frozen `.uf2` the figures are different, and one of them is
+  structural: **the key is linked in twice**, so "discard anything that
+  repeats" throws it away exactly like "discard the strings" does.
+- **The course capture is encrypted, and the lab said otherwise.** Lab 1.9
+  claimed `03_frames_ccsds.bin` carries cleartext payloads. Measured: 31% to
+  41% printable, and the key unwraps 25 of its 28 packets. The three that
+  stay readable are the cleartext event channel. Fixed in book `v31`.
+- **Two cells of lab 1.9 could not run.** Step 2 used a `capture` variable
+  no Python cell defined, and step 5 asked for an encrypted capture the
+  student had no way to produce. Both are self-contained now, and the four
+  Python cells run in order with two files on disk.
 - **`SEND_TM` cannot be read as a measurement.** Eight readings packed as
   signed 16-bit times one hundred; the accelerometer, pressure and altitude
   fields overflow. `challenges/decode.py` prints raw beside scaled rather

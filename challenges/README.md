@@ -273,3 +273,24 @@ milligravities, pressure is in hectopascals and altitude in metres, so three
 of those eight fields run past 32767 and wrap. `decode.py` prints the raw
 value beside the scaled one and marks which fields overflowed, rather than
 showing you a reading that cannot be true.
+
+### `recover_key.py`, which is lab 1.9 from a terminal
+
+The notebook does this in four cells. This does it in one command, against
+the image the repo actually ships:
+
+```sh
+python3 challenges/recover_key.py firmware/binaries/flatsat-course-noradio-v1.0.5.uf2 --entropy
+python3 challenges/recover_key.py firmware/binaries/flatsat-course-noradio-v1.0.5.uf2 \
+    --capture challenges/03_frames_ccsds.bin
+```
+
+It takes a `.uf2` or a raw `.bin`, because the repo ships the `.uf2` and only
+a build tree has the `.bin`. `--entropy` runs the method that fails and says
+where the key actually ranked, which is 2192nd of 5923.
+
+**It does not filter the candidate list, on purpose.** Thirteen sixteen-octet
+printable runs come out of this image and every cheap filter removes the
+answer: the key is printable, it is a word, and it is linked in twice. Only
+the trial decryption decides, and it reports `25/25 payloads unwrapped` for
+the one that is right and nothing at all for the other eleven.
