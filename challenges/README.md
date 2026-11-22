@@ -274,6 +274,21 @@ of those eight fields run past 32767 and wrap. `decode.py` prints the raw
 value beside the scaled one and marks which fields overflowed, rather than
 showing you a reading that cannot be true.
 
+### Where the lab 1.9 files are
+
+The three files that lab runs on are in the course Drive folder:
+<https://drive.google.com/drive/folders/1yGfMyk6MY7RjRamoUIri81-WgNnvzKtE>
+
+| | File | Stage |
+|---|---|---|
+| 1 | `03_frames_ccsds.bin` | the capture, which you establish you cannot read |
+| 2 | `flatsat-course-noradio-v1.0.5.uf2` | the image the key comes out of |
+| 3 | `firmware.bin` | the same image unwrapped, if you would rather skip the `.uf2` |
+
+The capture also ships in this directory, and the `.uf2` in
+`firmware/binaries/`. The Drive copy exists so the lab runs in Colab with
+nothing cloned.
+
 ### `recover_key.py`, which is lab 1.9 from a terminal
 
 The notebook does this in four cells. This does it in one command, against
